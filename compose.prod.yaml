@@ -1,0 +1,22 @@
+services:
+  app:
+    mem_limit: 512m
+    cpus: 1.00
+
+    read_only: true
+# 容器根文件系统只读
+
+# 提供临时、可写的内存目录
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+# 删除默认 Linux capabilities
+    cap_drop:
+      - ALL
+# 禁止容器进程通过 setuid 等方式提升权限
+    security_opt:
+      - no-new-privileges:true
+
+
+  nginx:
+    mem_limit: 256m
+    cpus: 0.50
